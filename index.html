@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Stock Market Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header with controls -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1 class="logo">📈 StockWatch</h1>
+                <div class="market-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Market Open</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="clock" id="clock"></div>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="container">
+        <!-- Control Panel -->
+        <section class="control-panel">
+            <div class="control-group">
+                <label for="searchStock">Search Stock:</label>
+                <input type="text" id="searchStock" class="select-input" placeholder="Search by symbol or name...">
+            </div>
+            <div class="control-group">
+                <label for="stockSelect">Select Stock:</label>
+                <select id="stockSelect" class="select-input">
+                    <option value="AAPL">Apple (AAPL)</option>
+                    <option value="MSFT">Microsoft (MSFT)</option>
+                    <option value="GOOGL">Google (GOOGL)</option>
+                    <option value="TSLA">Tesla (TSLA)</option>
+                    <option value="AMZN">Amazon (AMZN)</option>
+                    <option value="SSNLF">Samsung (SSNLF)</option>
+                    <option value="MRF.NS">MRF (MRF.NS)</option>
+                    <option value="BBKEF">Vivo (BBKEF)</option>
+                    <option value="RLME">Realme (RLME)</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="timeRange">Time Range:</label>
+                <select id="timeRange" class="select-input">
+                    <option value="1D">1 Day</option>
+                    <option value="1W">1 Week</option>
+                    <option value="1M">1 Month</option>
+                </select>
+            </div>
+            <div class="control-buttons">
+                <button id="startBtn" class="btn btn-primary">Start Tracking</button>
+                <button id="stopBtn" class="btn btn-secondary" disabled>Stop Tracking</button>
+                <button id="refreshBtn" class="btn btn-tertiary">Refresh</button>
+            </div>
+        </section>
+
+        <!-- Stock Cards Grid -->
+        <section class="stocks-grid" id="stocksGrid">
+            <!-- Loading skeleton -->
+            <div class="loading-skeleton">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section class="chart-section">
+            <div class="chart-header">
+                <h2 id="chartTitle">Select a stock to view chart</h2>
+                <div class="chart-info">
+                    <span class="trend-indicator" id="trendIndicator"></span>
+                    <span class="last-updated" id="lastUpdated"></span>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="priceChart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <!-- Error Toast -->
+    <div class="toast" id="errorToast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
